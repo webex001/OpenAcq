@@ -1,3 +1,3 @@
-import "./config/env.js";
-import "./app.js";
-import "./server.js";
+import './config/env.js';
+import 'dotenv/config';
+import './server.js';

@@ -4,6 +4,7 @@ import helmet from 'helmet';
 import morgan from 'morgan';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
+import securityMiddleware from '#middleware/security.middleware.js';
 
 export const app = express();
 
@@ -19,6 +20,24 @@ app.use(
   })
 );
 
+app.use(securityMiddleware);
+
 app.get('/', (req, res) => {
   res.status(200).send('This is a response from the server');
+});
+
+app.get('/health', (req, res) => {
+  res.status(200).json({
+    status: 'OK',
+    timestamp: new Date().toISOString(),
+    uptime: process.uptime(),
+  });
+});
+
+app.get('/api', (req, res) => {
+  res.status(200).json({ message: 'Acquisitions API is running!' });
+});
+
+app.use((req, res) => {
+  res.status(404).json({ error: 'Route not found' });
 });
